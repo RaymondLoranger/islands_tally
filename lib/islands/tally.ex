@@ -4,8 +4,7 @@
 # └───────────────────────────────────────────────────────────────────────┘
 defmodule Islands.Tally do
   @moduledoc """
-  Creates a tally struct for the _Game of Islands_.\s\s
-  Also displays the summary of a _Game of Islands_.
+  Creates a tally struct and displays a summary for the _Game of Islands_.
 
   The tally struct contains the fields:
 

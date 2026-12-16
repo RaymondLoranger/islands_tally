@@ -6,7 +6,7 @@ defmodule Islands.Tally.Tile do
   alias IO.ANSI.Plus, as: ANSI
 
   @doc """
-  Creates a tile (with embedded ANSI escapes) from `cell_value`.
+  Formats `cell_value` as a tile with embedded ANSI escape sequences.
 
   ## Examples
 

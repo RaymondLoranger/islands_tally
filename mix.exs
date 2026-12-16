@@ -4,7 +4,7 @@ defmodule Islands.Tally.MixProject do
   def project do
     [
       app: :islands_tally,
-      version: "0.1.30",
+      version: "0.1.31",
       elixir: "~> 1.11",
       start_permanent: Mix.env() == :prod,
       name: "Islands Tally",
@@ -21,8 +21,7 @@ defmodule Islands.Tally.MixProject do
 
   defp description do
     """
-    Creates a tally struct for the Game of Islands.
-    Also displays the summary of a Game of Islands.
+    Creates a tally struct and displays a summary for the Game of Islands.
     """
   end
 
