@@ -4,14 +4,15 @@ defmodule Islands.Tally.MixProject do
   def project do
     [
       app: :islands_tally,
-      version: "0.1.33",
+      version: "0.1.34",
       elixir: "~> 1.11",
       start_permanent: Mix.env() == :prod,
       name: "Islands Tally",
       source_url: source_url(),
       description: description(),
       package: package(),
-      deps: deps()
+      deps: deps(),
+      docs: [main: "readme", extras: ["README.md"]]
     ]
   end
 
