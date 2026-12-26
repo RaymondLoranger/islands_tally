@@ -1,4 +1,8 @@
 defmodule Islands.Tally.Point do
+  @moduledoc """
+  Formats board coordinates as human-readable points.
+  """
+
   alias Islands.Coord
 
   @doc """
@@ -12,4 +16,7 @@ defmodule Islands.Tally.Point do
   """
   @spec format(Coord.row(), Coord.col()) :: String.t()
   def format(row, col), do: "(#{row}, #{col})"
+
+  @spec format(Coord.t()) :: String.t()
+  def format(%Coord{row: row, col: col}), do: format(row, col)
 end

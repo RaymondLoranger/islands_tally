@@ -4,8 +4,8 @@ defmodule Islands.Tally.MixProject do
   def project do
     [
       app: :islands_tally,
-      version: "0.1.35",
-      elixir: "~> 1.11",
+      version: "0.1.36",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Tally",
       source_url: source_url(),

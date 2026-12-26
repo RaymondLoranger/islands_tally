@@ -1,4 +1,8 @@
 defmodule Islands.Tally.Message do
+  @moduledoc """
+  Dispatches a game response to build a formatted status message for a player.
+  """
+
   alias __MODULE__.{
     AllIslandsPositioned,
     Error,
@@ -15,6 +19,9 @@ defmodule Islands.Tally.Message do
   alias IO.ANSI.Plus, as: ANSI
   alias Islands.{PlayerID, Response, Tally}
 
+  @doc """
+  Dispatches a game `response` to build a formatted status message for a player.
+  """
   @spec new(Response.t(), PlayerID.t(), Tally.t()) :: ANSI.ansilist()
   def new(response, player_id, tally)
 

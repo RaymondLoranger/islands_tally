@@ -1,8 +1,12 @@
 defmodule Islands.Tally.Island do
+  @moduledoc """
+  Formats island types for display.
+  """
+
   alias Islands.Island
 
   @doc """
-  Formats `island_type`.
+  Formats `island_type` for display.
 
   ## Examples
 

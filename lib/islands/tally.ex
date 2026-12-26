@@ -43,30 +43,21 @@ defmodule Islands.Tally do
   }
 
   @player_ids [:player1, :player2]
+  @fields [
+    :game_state,
+    :player1_state,
+    :player2_state,
+    :request,
+    :response,
+    :board,
+    :board_score,
+    :guesses,
+    :guesses_score
+  ]
 
   @derive JSON.Encoder
-  @enforce_keys [
-    :game_state,
-    :player1_state,
-    :player2_state,
-    :request,
-    :response,
-    :board,
-    :board_score,
-    :guesses,
-    :guesses_score
-  ]
-  defstruct [
-    :game_state,
-    :player1_state,
-    :player2_state,
-    :request,
-    :response,
-    :board,
-    :board_score,
-    :guesses,
-    :guesses_score
-  ]
+  @enforce_keys @fields
+  defstruct @fields
 
   @typedoc "A tally struct for the Game of Islands"
   @type t :: %Tally{
@@ -84,7 +75,7 @@ defmodule Islands.Tally do
   @doc """
   Creates a tally struct for the specified player.
   """
-  @spec new(Game.t(), PlayerID.t()) :: t | {:error, atom}
+  @spec new(Game.t(), PlayerID.t()) :: t | {:error, :invalid_tally_args}
   def new(%Game{} = game, player_id) when player_id in @player_ids do
     %Tally{
       game_state: game.state.game_state,
@@ -110,7 +101,8 @@ defmodule Islands.Tally do
   def summary(%Tally{response: response} = tally, player_id, []),
     do: Message.new(response, player_id, tally) |> do_summary(tally)
 
-  def summary(tally, _player_id, message), do: do_summary(message, tally)
+  def summary(%Tally{} = tally, _player_id, message),
+    do: do_summary(message, tally)
 
   ## Private functions
 

@@ -5,6 +5,23 @@ defmodule Islands.Tally.Tile do
 
   alias IO.ANSI.Plus, as: ANSI
 
+  @tiles [
+    atoll: {:sandy_brown, "<a>"},
+    dot: {:teak, "<d>"},
+    l_shape: {:tenne, "<l>"},
+    s_shape: {:khaki, "<s>"},
+    square: {:chocolate, "<q>"},
+    atoll_hit: {:islamic_green, ">a<"},
+    dot_hit: {:spring_green, ">d<"},
+    l_shape_hit: {:dark_green, ">l<"},
+    s_shape_hit: {:pale_green, ">s<"},
+    square_hit: {:lawn_green, ">q<"},
+    hit: {:islamic_green, ">h<"},
+    miss: {:mortar, "<m>"},
+    board_miss: {:mortar, "<m>"},
+    nil: {:dodger_blue, "<o>"}
+  ]
+
   @doc """
   Formats `cell_value` as a tile with embedded ANSI escape sequences.
 
@@ -20,26 +37,13 @@ defmodule Islands.Tally.Tile do
   """
   @spec new(atom) :: IO.chardata()
   def new(cell_value)
-  def new(:atoll), do: format(:sandy_brown, "<a>")
-  def new(:dot), do: format(:teak, "<d>")
-  def new(:l_shape), do: format(:tenne, "<l>")
-  def new(:s_shape), do: format(:khaki, "<s>")
-  def new(:square), do: format(:chocolate, "<q>")
-  def new(:atoll_hit), do: format(:islamic_green, ">a<")
-  def new(:dot_hit), do: format(:spring_green, ">d<")
-  def new(:l_shape_hit), do: format(:dark_green, ">l<")
-  def new(:s_shape_hit), do: format(:pale_green, ">s<")
-  def new(:square_hit), do: format(:lawn_green, ">q<")
-  def new(:hit), do: format(:islamic_green, ">h<")
-  def new(:miss), do: format(:mortar, "<m>")
-  def new(:board_miss), do: format(:mortar, "<m>")
-  def new(nil), do: format(:dodger_blue, "<o>")
 
-  ## Private functions
+  for {cell_value, {color, marker}} <- @tiles do
+    bg_color = :"#{color}_background"
 
-  @spec format(atom, String.t()) :: IO.chardata()
-  defp format(tile_color, value) do
-    # Background color same as foreground color making `value` invisible...
-    ANSI.format([tile_color, :"#{tile_color}_background", value], _emit? = true)
+    def new(unquote(cell_value)) do
+      # Background color same as foreground color making `marker` invisible...
+      ANSI.format([unquote(color), unquote(bg_color), unquote(marker)], true)
+    end
   end
 end
