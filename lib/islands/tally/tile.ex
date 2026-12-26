@@ -22,6 +22,15 @@ defmodule Islands.Tally.Tile do
     nil: {:dodger_blue, "<o>"}
   ]
 
+  @typedoc "Valid cell values for a board or guesses grid"
+  @type cell_value ::
+          unquote(
+            @tiles
+            |> Keyword.keys()
+            |> Enum.reverse()
+            |> Enum.reduce(&{:|, [], [&1, &2]})
+          )
+
   @doc """
   Formats `cell_value` as a tile with embedded ANSI escape sequences.
 
@@ -35,7 +44,7 @@ defmodule Islands.Tally.Tile do
       iex> Tile.new(:atoll_hit) # => An islamic green tile
       [[[[[] | "\e[38;5;34m"] | "\e[48;5;34m"], ">a<"] | "\e[0m"]
   """
-  @spec new(atom) :: IO.chardata()
+  @spec new(cell_value) :: IO.chardata()
   def new(cell_value)
 
   for {cell_value, {color, marker}} <- @tiles do
