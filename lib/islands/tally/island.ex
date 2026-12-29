@@ -15,6 +15,9 @@ defmodule Islands.Tally.Island do
       "ATOLL"
   """
   @spec format(Island.type()) :: String.t()
-  def format(island_type),
-    do: Atom.to_string(island_type) |> String.upcase()
+  def format(:atoll), do: "ATOLL"
+  def format(:dot), do: "DOT"
+  def format(:l_shape), do: "L-SHAPE"
+  def format(:s_shape), do: "S-SHAPE"
+  def format(:square), do: "SQUARE"
 end

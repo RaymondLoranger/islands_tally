@@ -4,7 +4,7 @@ defmodule Islands.Tally.MixProject do
   def project do
     [
       app: :islands_tally,
-      version: "0.1.37",
+      version: "0.1.38",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Tally",
@@ -54,7 +54,7 @@ defmodule Islands.Tally.MixProject do
   defp deps do
     [
       {:dialyxir, "~> 1.0", only: :dev, runtime: false},
-      {:ex_doc, "~> 0.22", only: :dev, runtime: false},
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false},
       {:io_ansi_plus, "~> 0.1"},
       {:io_ansi_table, "~> 1.0"},
       {:islands_board, "~> 0.1"},
