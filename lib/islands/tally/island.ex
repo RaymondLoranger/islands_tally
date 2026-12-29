@@ -13,6 +13,10 @@ defmodule Islands.Tally.Island do
       iex> alias Islands.Tally.Island
       iex> Island.format(:atoll)
       "ATOLL"
+
+      iex> alias Islands.Tally.Island
+      iex> Island.format(:s_shape)
+      "S-SHAPE"
   """
   @spec format(Island.type()) :: String.t()
   def format(:atoll), do: "ATOLL"
