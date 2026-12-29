@@ -20,8 +20,7 @@ defmodule Islands.Tally.Message do
   alias Islands.{PlayerID, Response, Tally}
 
   @doc """
-  Dispatches a game `response` to build an ANSI-formatted status message from
-  the perspective of `player_id`, using the current `tally` state.
+  Dispatches a game `response` to build a formatted status message for a player.
   """
   @spec new(Response.t(), PlayerID.t(), Tally.t()) :: ANSI.ansilist()
   def new(response, player_id, tally)
